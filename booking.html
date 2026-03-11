@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Salon Name] | Book Your Appointment</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f4d0cf;
+            --secondary: #333333;
+            --bg-color: #ffffff;
+            --text-color: #4a4a4a;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --card-bg: #fafafa;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--secondary);
+        }
+
+        /* Skeleton Loading */
+        #skeleton-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Glassmorphism Navbar */
+        .navbar-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            z-index: 1050;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary) !important;
+        }
+
+        .nav-link {
+            color: var(--secondary) !important;
+            font-weight: 500;
+            position: relative;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Booking Hero */
+        .booking-hero {
+            padding: 160px 0 80px;
+            background-color: var(--card-bg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Multi-Step Form */
+        .booking-container {
+            max-width: 900px;
+            margin: -50px auto 100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            padding: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: 40px;
+        }
+
+        .steps-header {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .step-pill {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #999;
+            z-index: 1;
+            transition: 0.3s;
+        }
+
+        .step-pill.active {
+            background: var(--primary);
+            color: #333;
+        }
+
+        .step-pill.completed {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #eee;
+            z-index: 0;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--primary);
+            transition: 0.5s ease;
+            width: 0%;
+        }
+
+        /* Booking Steps */
+        .booking-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .booking-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Step 1: Services */
+        .service-select-card {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            height: 100%;
+            position: relative;
+        }
+
+        .service-select-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-select-card.active {
+            border-color: var(--primary);
+            background: rgba(244, 208, 207, 0.1);
+        }
+
+        .service-select-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-select-card input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        /* Step 2: Stylists */
+        .stylist-card {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            height: 100%;
+            position: relative;
+        }
+
+        .stylist-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stylist-card.active {
+            border-color: var(--primary);
+            background: rgba(244, 208, 207, 0.1);
+        }
+
+        .stylist-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .stylist-info {
+            padding: 15px;
+        }
+
+        .stylist-card input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        /* Step 3: Slots */
+        .time-slot {
+            background: transparent;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 10px;
+            transition: 0.3s;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .time-slot:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .time-slot.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #333;
+        }
+
+        .time-slot:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            background-color: var(--primary);
+            color: #333333;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 12px 30px;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: transparent;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            color: var(--secondary);
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 12px 30px;
+            border: 2px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: var(--secondary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF !important;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: pulse-green 2s infinite;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Mobile Sticky Bar */
+        .mobile-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fafafa;
+            border-top: 1px solid #ddd;
+            display: flex;
+            padding: 10px;
+            z-index: 999;
+        }
+
+        .mobile-sticky-bar .btn {
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-sticky-bar {
+                display: none;
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .divider {
+            height: 2px;
+            width: 80px;
+            background-color: var(--primary);
+            margin: 20px auto;
+        }
+
+        /* Trust Signals */
+        .trust-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* FAQ */
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(244, 208, 207, 0.2);
+            color: var(--secondary);
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+
+        footer {
+            background: var(--card-bg);
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Skeleton Loaders */
+        .skeleton {
+            background: #eee;
+            background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+            border-radius: 5px;
+            background-size: 200% 100%;
+            animation: 1.5s shine linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position-x: -200%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skeleton Loader -->
+    <div id="skeleton-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Salon Name.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="demo 1/demo1.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="demo 1/services1.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="demo 1/about1.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="demo 1/gallery1.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="demo 1/testimonials1.html">Testimonials</a></li>
+                </ul>
+                <a href="booking.html" class="btn btn-custom active">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Hero -->
+    <div class="booking-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb" data-aos="fade-up">
+                    <li class="breadcrumb-item"><a href="demo 1/demo1.html">Home</a></li>
+                    <li class="breadcrumb-item active">Book Appointment</li>
+                </ol>
+            </nav>
+            <h1 data-aos="fade-up" data-aos-delay="100">Your Beauty Session Starts Here</h1>
+            <p class="text-muted" data-aos="fade-up" data-aos-delay="200">Book your session in minutes. No online
+                payment required.</p>
+        </div>
+    </div>
+
+    <!-- Multi-Step Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-card" data-aos="zoom-in" data-aos-duration="1000">
+                    <!-- Progress Bar -->
+                    <div class="progress-wrapper">
+                        <div class="steps-header">
+                            <div class="step-pill active" data-step="1">1</div>
+                            <div class="step-pill" data-step="2">2</div>
+                            <div class="step-pill" data-step="3">3</div>
+                            <div class="step-pill" data-step="4">4</div>
+                            <div class="step-pill" data-step="5"><i class="fa-solid fa-check"></i></div>
+                            <div class="progress-line">
+                                <div class="progress-line-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted px-1">
+                            <span>Service</span>
+                            <span>Stylist</span>
+                            <span>Time</span>
+                            <span>Details</span>
+                            <span>Done</span>
+                        </div>
+                    </div>
+
+                    <form id="bookingForm">
+                        <!-- Step 1: Select Service -->
+                        <div class="booking-step active" id="step1">
+                            <h4 class="mb-4">Select a Service Category</h4>
+                            <div class="row g-3">
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Hair" required>
+                                        <i class="fa-solid fa-scissors"></i>
+                                        <h5>Hair</h5>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Skin">
+                                        <i class="fa-solid fa-leaf"></i>
+                                        <h5>Skin</h5>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Nails">
+                                        <i class="fa-solid fa-hand-sparkles"></i>
+                                        <h5>Nails</h5>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Spa">
+                                        <i class="fa-solid fa-spa"></i>
+                                        <h5>Spa</h5>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Makeup">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <h5>Makeup</h5>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="service-select-card">
+                                        <input type="radio" name="service" value="Grooming">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                        <h5>Grooming</h5>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="text-end mt-5">
+                                <button type="button" class="btn btn-custom next-btn">Continue <i
+                                        class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Choose Stylist -->
+                        <div class="booking-step" id="step2">
+                            <h4 class="mb-4">Choose Your Stylist (Optional)</h4>
+                            <div class="row g-3">
+                                <div class="col-md-4 col-6">
+                                    <label class="stylist-card">
+                                        <input type="radio" name="stylist" value="Any" checked>
+                                        <div class="p-4 d-flex align-items-center justify-content-center flex-column"
+                                            style="height: 100%;">
+                                            <i class="fa-solid fa-users fs-1 mb-2"></i>
+                                            <h5>Any Stylist</h5>
+                                            <p class="small text-muted mb-0">Best available</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="stylist-card">
+                                        <input type="radio" name="stylist" value="Jessica">
+                                        <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=300"
+                                            alt="Jessica" class="stylist-img">
+                                        <div class="stylist-info">
+                                            <h6>Jessica R.</h6>
+                                            <p class="small text-muted mb-0">Hair Specialist</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4 col-6">
+                                    <label class="stylist-card">
+                                        <input type="radio" name="stylist" value="Elena">
+                                        <img src="https://images.pexels.com/photos/5444921/pexels-photo-5444921.jpeg?auto=compress&cs=tinysrgb&w=300"
+                                            alt="Elena" class="stylist-img">
+                                        <div class="stylist-info">
+                                            <h6>Elena M.</h6>
+                                            <p class="small text-muted mb-0">Skin Expert</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-5">
+                                <button type="button" class="btn btn-outline-custom prev-btn"><i
+                                        class="fa-solid fa-arrow-left me-2"></i> Back</button>
+                                <button type="button" class="btn btn-custom next-btn">Continue <i
+                                        class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Date & Time -->
+                        <div class="booking-step" id="step3">
+                            <h4 class="mb-4">Select Date & Preferred Time</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-bold">Select Date</label>
+                                    <input type="date" class="form-control form-control-lg" name="date" required
+                                        id="bookingDate">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-bold">Select Time Slot</label>
+                                    <div class="row g-2">
+                                        <div class="col-4"><button type="button" class="time-slot"
+                                                data-time="09:00 AM">09:00 AM</button></div>
+                                        <div class="col-4"><button type="button" class="time-slot"
+                                                data-time="11:00 AM">11:00 AM</button></div>
+                                        <div class="col-4"><button type="button" class="time-slot"
+                                                data-time="01:00 PM">01:00 PM</button></div>
+                                        <div class="col-4"><button type="button" class="time-slot disabled"
+                                                disabled>02:30 PM</button></div>
+                                        <div class="col-4"><button type="button" class="time-slot"
+                                                data-time="04:00 PM">04:00 PM</button></div>
+                                        <div class="col-4"><button type="button" class="time-slot"
+                                                data-time="06:00 PM">06:00 PM</button></div>
+                                    </div>
+                                    <input type="hidden" name="time" id="selectedTime" required>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-5">
+                                <button type="button" class="btn btn-outline-custom prev-btn"><i
+                                        class="fa-solid fa-arrow-left me-2"></i> Back</button>
+                                <button type="button" class="btn btn-custom next-btn">Continue <i
+                                        class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Client Details -->
+                        <div class="booking-step" id="step4">
+                            <h4 class="mb-4">Personal Information</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control form-control-lg" placeholder="John Doe"
+                                        name="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control form-control-lg" placeholder="+1 234 567 890"
+                                        name="phone" required>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Email (Optional)</label>
+                                    <input type="email" class="form-control form-control-lg"
+                                        placeholder="john@example.com" name="email">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Special Requests / Notes</label>
+                                    <textarea class="form-control" rows="3" placeholder="Any specific requirements?"
+                                        name="notes"></textarea>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-5">
+                                <button type="button" class="btn btn-outline-custom prev-btn"><i
+                                        class="fa-solid fa-arrow-left me-2"></i> Back</button>
+                                <button type="button" class="btn btn-custom next-btn">Review Booking <i
+                                        class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Confirmation -->
+                        <div class="booking-step" id="step5">
+                            <div class="text-center mb-5">
+                                <div class="bg-light p-4 rounded-4 mb-4">
+                                    <i class="fa-solid fa-circle-check text-success fs-1 mb-3"></i>
+                                    <h3>Excellent Choice!</h3>
+                                    <p class="text-muted">Review your booking summary below.</p>
+                                </div>
+                                <div class="text-start border p-4 rounded-4 bg-white mb-4">
+                                    <div class="row">
+                                        <div class="col-6 mb-2"><strong>Service:</strong></div>
+                                        <div class="col-6 mb-2 text-end" id="summaryService">Hair</div>
+                                        <div class="col-6 mb-2"><strong>Stylist:</strong></div>
+                                        <div class="col-6 mb-2 text-end" id="summaryStylist">Any</div>
+                                        <div class="col-6 mb-2"><strong>Date:</strong></div>
+                                        <div class="col-6 mb-2 text-end" id="summaryDate">Oct 25, 2024</div>
+                                        <div class="col-6 mb-2"><strong>Time:</strong></div>
+                                        <div class="col-6 mb-2 text-end" id="summaryTime">11:00 AM</div>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold">Client:</span>
+                                        <span id="summaryName">John Doe</span>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info py-2 small">
+                                    <i class="fa-solid fa-circle-info me-1"></i> Instant confirmation via WhatsApp /
+                                    Call.
+                                </div>
+                            </div>
+                            <div class="d-grid gap-3">
+                                <button type="submit" class="btn btn-custom btn-lg">Confirm Appointment</button>
+                                <div class="row g-2">
+                                    <div class="col-6"><a href="#" class="btn btn-outline-success w-100"><i
+                                                class="fa-brands fa-whatsapp me-1"></i> WhatsApp</a></div>
+                                    <div class="col-6"><a href="tel:+1234567890"
+                                            class="btn btn-outline-primary w-100"><i class="fa-solid fa-phone me-1"></i>
+                                            Call Salon</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust signals -->
+    <section style="background-color: var(--card-bg);">
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h6>Pay at Salon</h6>
+                        <p class="small text-muted">No upfront payment.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h6>Easy Rescheduling</h6>
+                        <p class="small text-muted">Flexibility first.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-shield-virus"></i>
+                        <h6>Sterilized Tools</h6>
+                        <p class="small text-muted">100% Hygiene.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-award"></i>
+                        <h6>Certified Pros</h6>
+                        <p class="small text-muted">Expert care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Booking FAQs</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="bookingFAQ" data-aos="fade-up">
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button rounded-4" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#q1">
+                                    Do I need to pay online to confirm my booking?
+                                </button>
+                            </h2>
+                            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#bookingFAQ">
+                                <div class="accordion-body text-muted">
+                                    No, you don't need to pay anything online. You can complete your booking on this
+                                    page and pay directly at the salon after your service.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-4" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#q2">
+                                    Can I reschedule my appointment later?
+                                </button>
+                            </h2>
+                            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#bookingFAQ">
+                                <div class="accordion-body text-muted">
+                                    Absolutely. You can call or WhatsApp us at least 2 hours before your scheduled time
+                                    to reschedule at your convenience.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-4" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#q3">
+                                    Are walk-in appointments available?
+                                </button>
+                            </h2>
+                            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#bookingFAQ">
+                                <div class="accordion-body text-muted">
+                                    While we accept walk-ins, we highly recommend booking an appointment to avoid
+                                    waiting, especially during weekends.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <a class="navbar-brand mb-3 d-block" href="#">Salon Name.</a>
+                    <p class="text-muted">Premium salon experience tailored to you. Redefine your style with our expert
+                        touch.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled text-muted mt-3">
+                        <li class="mb-2"><a href="demo 1/demo1.html" class="text-decoration-none text-muted">Home</a></li>
+                        <li class="mb-2"><a href="demo 1/services1.html" class="text-decoration-none text-muted">Services</a>
+                        </li>
+                        <li class="mb-2"><a href="booking.html" class="text-decoration-none text-muted">Book Now</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Visit Us</h5>
+                    <p class="text-muted mt-3">123 Beauty Ave, [City], [State]</p>
+                    <p class="text-muted">Mon - Sat: 9 AM - 8 PM</p>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-top text-muted small">
+                &copy; 2024 Salon Name. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div class="mobile-sticky-bar">
+        <a href="tel:+1234567890" class="btn btn-outline-custom"><i class="fa-solid fa-phone me-1"></i> Call</a>
+        <button class="btn btn-custom" id="mobileBookBtn">Book Appointment</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({ once: true, offset: 50 });
+
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('skeleton-loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 600);
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 5px 15px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Multi-Step Form Logic
+        let currentStep = 1;
+        const totalSteps = 5;
+        const form = document.getElementById('bookingForm');
+        const steps = document.querySelectorAll('.booking-step');
+        const pills = document.querySelectorAll('.step-pill');
+        const progressFill = document.getElementById('progressFill');
+
+        function updateUI() {
+            steps.forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${currentStep}`).classList.add('active');
+
+            pills.forEach((pill, idx) => {
+                if (idx + 1 === currentStep) pill.classList.add('active');
+                else if (idx + 1 < currentStep) {
+                    pill.classList.remove('active');
+                    pill.classList.add('completed');
+                } else {
+                    pill.classList.remove('active', 'completed');
+                }
+            });
+
+            const progressValues = [0, 25, 50, 75, 100];
+            progressFill.style.width = progressValues[currentStep - 1] + '%';
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        }
+
+        // Handle Next/Prev
+        document.querySelectorAll('.next-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (validateStep(currentStep)) {
+                    if (currentStep === 4) populateSummary();
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateUI();
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.prev-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+        });
+
+        // Simple Validation
+        function validateStep(step) {
+            const currentStepEl = document.getElementById(`step${step}`);
+            const inputs = currentStepEl.querySelectorAll('input[required], textarea[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value || (input.type === 'radio' && !currentStepEl.querySelector(`input[name="${input.name}"]:checked`))) {
+                    isValid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+
+            // Special check for time slot
+            if (step === 3 && !document.getElementById('selectedTime').value) {
+                isValid = false;
+                alert('Please select a time slot.');
+            }
+
+            return isValid;
+        }
+
+        // Selection Visual Feedback
+        document.querySelectorAll('.service-select-card, .stylist-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const group = card.querySelector('input').name;
+                document.querySelectorAll(`input[name="${group}"]`).forEach(input => {
+                    input.parentElement.classList.remove('active');
+                });
+                card.classList.add('active');
+            });
+        });
+
+        // Time Slot Selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+                slot.classList.add('active');
+                document.getElementById('selectedTime').value = slot.dataset.time;
+            });
+        });
+
+        // Populate Summary
+        function populateSummary() {
+            const formData = new FormData(form);
+            document.getElementById('summaryService').innerText = formData.get('service');
+            document.getElementById('summaryStylist').innerText = formData.get('stylist');
+            document.getElementById('summaryDate').innerText = formData.get('date');
+            document.getElementById('summaryTime').innerText = formData.get('time');
+            document.getElementById('summaryName').innerText = formData.get('name');
+        }
+
+        // Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Your booking request has been sent! We will contact you shortly.');
+            window.location.href = 'demo1.html';
+        });
+
+        // Mobile Booking Button
+        document.getElementById('mobileBookBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        });
+
+        // Date Picker Constraints (min = today)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').setAttribute('min', today);
+        document.getElementById('bookingDate').value = today;
+    </script>
+</body>
+
+</html>

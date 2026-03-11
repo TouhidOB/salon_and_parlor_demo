@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Salon | Premium Website Templates</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-section {
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, #181818 0%, #2a2a2a 100%);
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .mockup-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 40px;
+            text-decoration: none;
+            display: block;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 65%;
+            /* aspect ratio */
+            background-color: #eee;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.8s ease;
+        }
+
+        .mockup-card:hover .img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+
+        .mockup-card:hover .img-overlay {
+            opacity: 1;
+        }
+
+        .img-overlay .single-link {
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 75%;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .mockup-card:hover .single-link {
+            transform: translateY(0);
+        }
+
+        .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: #111;
+            margin-bottom: 5px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .mockup-card:hover .card-title {
+            color: #888;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .badge-custom {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #111;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background: #fff;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero-section">
+        <div class="container hero-content" data-aos="fade-up">
+            <h1>Universal Salon UI Kit</h1>
+            <p>12 beautifully crafted, fully animated, and meticulously designed premium website templates tailored for
+                luxury salons, spas, and beauty studios.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row">
+            <!-- Demo 1 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 1</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo1.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Minimal & Elegant">
+                        <div class="img-overlay">
+                            <a href="demo 1/demo1.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Minimal & Elegant</h3>
+                        <p class="card-text">Soft pink & charcoal accents</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 2 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 2</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo2.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Luxury Spa">
+                        <div class="img-overlay">
+                            <a href="demo 2/demo2.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Luxury Spa</h3>
+                        <p class="card-text">Gold & black palette</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 3 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 3</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo3.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3993212/pexels-photo-3993212.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Friendly Local Salon">
+                        <div class="img-overlay">
+                            <a href="demo 3/demo3.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Friendly Local Salon</h3>
+                        <p class="card-text">Warm pastel colors</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 4 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 4</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo4.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1326946/pexels-photo-1326946.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Modern Beauty Studio">
+                        <div class="img-overlay">
+                            <a href="demo 4/demo4.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Modern Beauty Studio</h3>
+                        <p class="card-text">Clean white layout, pink accents</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 5 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 5</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo5.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3757993/pexels-photo-3757993.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Rustic Organic Spa">
+                        <div class="img-overlay">
+                            <a href="demo 5/demo5.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Rustic Organic Spa</h3>
+                        <p class="card-text">Earthy green tones</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 6 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 6</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo6.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3992870/pexels-photo-3992870.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Chic Hair Salon">
+                        <div class="img-overlay">
+                            <a href="demo 6/demo6.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Chic Hair Salon</h3>
+                        <p class="card-text">Soft beige tones, fashion-inspired</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 7 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 7</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo7.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/2040189/pexels-photo-2040189.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Bold Barber Shop">
+                        <div class="img-overlay">
+                            <a href="demo 7/demo7.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Bold Barber Shop</h3>
+                        <p class="card-text">Dark theme, red accents</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 8 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 8</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo8.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3764013/pexels-photo-3764013.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Organic Wellness Spa">
+                        <div class="img-overlay">
+                            <a href="demo 8/demo8.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Organic Wellness Spa</h3>
+                        <p class="card-text">Light green palette, calm feel</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 9 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 9</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo9.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/887352/pexels-photo-887352.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Trendy Nail Bar">
+                        <div class="img-overlay">
+                            <a href="demo 9/demo9.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Trendy Nail Bar</h3>
+                        <p class="card-text">Bright neon accents</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 10 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 10</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo10.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3993306/pexels-photo-3993306.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Family Beauty Salon">
+                        <div class="img-overlay">
+                            <a href="demo 10/demo10.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Family Beauty Salon</h3>
+                        <p class="card-text">Warm neutral colors</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 11 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 11</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo11.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3762804/pexels-photo-3762804.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Bridal Makeup Studio">
+                        <div class="img-overlay">
+                            <a href="demo 11/demo11.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Bridal Makeup Studio</h3>
+                        <p class="card-text">Elegant purple & silver palette</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Demo 12 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="mockup-card">
+                    <span class="badge-custom">Demo 12</span>
+                    <div class="img-wrapper">
+                        <img src="screenshots/demo12.png"
+                            onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1721558/pexels-photo-1721558.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                            alt="Creative Beauty Lab">
+                        <div class="img-overlay">
+                            <a href="demo 12/demo12.html" target="_blank"
+                                class="btn btn-light rounded-pill fw-bold single-link">
+                                <i class="fa-solid fa-rocket me-2"></i> View Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Creative Beauty Lab</h3>
+                        <p class="card-text">Minimal white layout, gradient accents</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Universal Salon Website Kit. Crafted for perfection.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({ once: true, offset: 50, duration: 800 });
+    </script>
+</body>
+
+</html>
